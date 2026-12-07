@@ -225,9 +225,9 @@ const R = {
   .rx-chip--4 { right: 9%; bottom: 9%; animation-delay: -2.2s; font-weight: 400; }
   @keyframes rx-float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
   .rx-snow { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
-  .rx-snow :global(i) { position: absolute; top: -20px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M12 2l-2 2.5M12 2l2 2.5M12 22l-2-2.5M12 22l2-2.5'/%3E%3C/svg%3E") center/contain no-repeat; filter: drop-shadow(0 0 1.5px rgba(15,76,100,.55)); animation: rx-fall linear infinite; }
-  .rx-snow :global(i.dot) { background: #fff; border-radius: 50%; filter: drop-shadow(0 0 1.5px rgba(15,76,100,.4)); }
-  @keyframes rx-fall { 0% { top: -4%; margin-left: 0; transform: rotate(0); } 50% { margin-left: calc(var(--dx) * -1); transform: rotate(180deg); } 100% { top: 104%; margin-left: var(--dx); transform: rotate(360deg); } }
+  .rx-snow :global(i) { position: absolute; top: 0; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke-linecap='round'%3E%3Cg stroke='%230F4C64' stroke-opacity='.28' stroke-width='3.2'%3E%3Cpath d='M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M12 2l-2 2.5M12 2l2 2.5M12 22l-2-2.5M12 22l2-2.5'/%3E%3C/g%3E%3Cg stroke='%23ffffff' stroke-width='1.6'%3E%3Cpath d='M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M12 2l-2 2.5M12 2l2 2.5M12 22l-2-2.5M12 22l2-2.5'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat; will-change: transform; animation: rx-fall linear infinite; }
+  .rx-snow :global(i.dot) { background: #fff; border-radius: 50%; box-shadow: 0 0 0 1px rgba(15,76,100,.25); }
+  @keyframes rx-fall { 0% { transform: translate3d(0, -30px, 0) rotate(0deg); } 50% { transform: translate3d(calc(var(--dx) * -1), calc(var(--fall) / 2), 0) rotate(180deg); } 100% { transform: translate3d(var(--dx), var(--fall), 0) rotate(360deg); } }
   @keyframes rx-spin { }
   @media (prefers-reduced-motion: reduce) { .rx-chip, .rx-snow :global(i) { animation: none; } .rx-snow { display: none; } }
   @media (max-width: 760px) { .rx-chip { font-size: 13px; padding: 7px 12px; } }
@@ -264,7 +264,6 @@ const R = {
   .rx-sec--snow { position: relative; max-width: none; overflow: hidden; }
   .rx-sec--snow > *:not(.rx-snow) { position: relative; z-index: 1; max-width: 836px; margin-left: auto; margin-right: auto; }
   .rx-sec--snow .rx-grid { margin-left: auto; margin-right: auto; }
-  .rx-sec--snow .rx-snow :global(i) { filter: drop-shadow(0 0 2px rgba(15,76,100,.7)); }
   .rx-sec--snow .rx-snow :global(i.dot) { background: #e3ecf1; }
 </style>
 
@@ -310,7 +309,11 @@ const R = {
   document.querySelectorAll('.rx-snow').forEach((snow) => {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   {
-    for (let i = 0; i < 55; i++) {
+    const fallPx = () => (snow as HTMLElement).offsetHeight + 60;
+    (snow as HTMLElement).style.setProperty('--fall', fallPx() + 'px');
+    addEventListener('resize', () => (snow as HTMLElement).style.setProperty('--fall', fallPx() + 'px'));
+    const count = innerWidth < 760 ? 22 : 45;
+    for (let i = 0; i < count; i++) {
       const f = document.createElement('i');
       const isDot = Math.random() < .45; if (isDot) f.className = 'dot';
       const s = isDot ? 3 + Math.random() * 4 : 10 + Math.random() * 12;
