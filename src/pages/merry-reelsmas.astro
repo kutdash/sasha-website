@@ -48,12 +48,15 @@ const R = {
     </section>
 
     <!-- ВСТУПЛЕНИЕ -->
-    <section class="rx-sec rx-intro">
-      <p class="rx-intro__q">когда меня читали 300 человек, мне казалось, что&nbsp;мой блог никому не&nbsp;интересен. с&nbsp;одного рилс приходило 3–5 человек, и&nbsp;я радовалась каждому</p>
-      <p class="rx-intro__q">я&nbsp;просто продолжала выкладывать. раз, второй, десятый. сейчас меня читают почти 25 тысяч, а&nbsp;клиенты и&nbsp;бренды приходят из&nbsp;блога</p>
-      <p class="rx-intro__q">если тебе страшно начать, скажу то, что&nbsp;поняла за&nbsp;это время: от&nbsp;страха не&nbsp;избавиться никак, кроме действия</p>
-      <p class="rx-intro__q rx-intro__q--last">поэтому предлагаю не&nbsp;ждать идеального момента и&nbsp;начать вести блог ещё до&nbsp;нового года</p>
-      <p class="rx-intro__sign">саша</p>
+    <section class="rx-sec rx-dmchat">
+      <div class="rx-dmchat__head"><img src="/images/reelsmas/sasha-bw.jpg" alt="" /><div><b>sasha.burtasova</b><span>сейчас</span></div></div>
+      <div class="rx-dmchat__body">
+        <p class="rx-msg" style="--i:0">когда меня читали <b>300 человек</b>, мне казалось, что мой блог никому не&nbsp;интересен. с&nbsp;одного рилс приходило 3–5 человек, и&nbsp;я&nbsp;радовалась каждому</p>
+        <p class="rx-msg" style="--i:1">я&nbsp;просто продолжала выкладывать. раз, второй, десятый</p>
+        <p class="rx-msg" style="--i:2">сейчас меня читают <b>почти 25 тысяч</b>, а&nbsp;клиенты и&nbsp;бренды приходят из&nbsp;блога</p>
+        <p class="rx-msg" style="--i:3">если тебе страшно начать, скажу то, что поняла за&nbsp;это время: от&nbsp;страха не&nbsp;избавиться никак, кроме действия</p>
+        <p class="rx-msg" style="--i:4">поэтому предлагаю не&nbsp;ждать идеального момента и&nbsp;начать вести блог <b>ещё до&nbsp;нового года</b> 🎄</p>
+      </div>
     </section>
 
     <!-- УЗНАЁШЬ СЕБЯ -->
@@ -313,6 +316,18 @@ const R = {
   .rx-why__h { font-weight: 500; font-size: 20px; margin: 0 0 10px; }
   .rx-why p { font-size: 17px; line-height: 1.55; }
   @media (max-width: 760px) { .rx-ba { grid-template-columns: 1fr; } }
+
+  .rx-dmchat { max-width: 640px; }
+  .rx-dmchat__head { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
+  .rx-dmchat__head img { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; object-position: 55% 30%; }
+  .rx-dmchat__head b { display: block; font-weight: 600; font-size: 16px; }
+  .rx-dmchat__head span { font-size: 13px; color: var(--soft); }
+  .rx-dmchat__body { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding-left: 60px; }
+  .rx-msg { margin: 0; background: #fff; border-radius: 22px 22px 22px 6px; padding: 13px 18px; font-size: 18px; line-height: 1.45; max-width: 520px; opacity: 0; transform: translateY(10px); transition: opacity .5s ease, transform .5s ease; transition-delay: calc(var(--i) * .45s); }
+  .rx-msg b { font-weight: 600; }
+  .rx-dmchat.is-in .rx-msg { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .rx-msg { opacity: 1; transform: none; transition: none; } }
+  @media (max-width: 760px) { .rx-dmchat__body { padding-left: 0; } .rx-msg { font-size: 16px; } }
 </style>
 
 <script>
@@ -375,4 +390,10 @@ const R = {
     }
   }
   });
+
+  const chat = document.querySelector('.rx-dmchat');
+  if (chat) {
+    const io = new IntersectionObserver((es) => { es.forEach((en) => { if (en.isIntersecting) { chat.classList.add('is-in'); io.disconnect(); } }); }, { threshold: 0.25 });
+    io.observe(chat);
+  }
 </script>
