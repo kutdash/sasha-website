@@ -35,7 +35,7 @@ const R = {
         <h1 class="rx-title"><span class="rx-hat-wrap">m<svg class="rx-hat" viewBox="0 0 150 115" aria-hidden="true"><defs><linearGradient id="rxh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e6404b"/><stop offset=".6" stop-color="#c22433"/><stop offset="1" stop-color="#8d1622"/></linearGradient><radialGradient id="rxf" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#ffffff"/><stop offset=".7" stop-color="#f3f1ee"/><stop offset="1" stop-color="#d9d5cf"/></radialGradient></defs><path d="M16 86 C 22 50, 48 20, 88 14 C 108 11, 126 18, 134 36 C 120 31, 107 36, 101 50 C 96 63, 102 76, 108 86 Z" fill="url(#rxh)"/><path d="M88 14 C 108 11 126 18 134 36 C 121 32 110 36 103 45 C 100 32 95 22 88 14 Z" fill="#6f0f19" opacity=".35"/><path d="M30 70 C 40 46 58 30 80 24" stroke="#fff" stroke-opacity=".18" stroke-width="5" fill="none" stroke-linecap="round"/><g fill="url(#rxf)"><rect x="8" y="78" width="108" height="22" rx="11"/><circle cx="14" cy="89" r="11"/><circle cx="30" cy="86" r="11"/><circle cx="47" cy="90" r="11"/><circle cx="63" cy="86" r="11"/><circle cx="79" cy="90" r="11"/><circle cx="95" cy="86" r="11"/><circle cx="109" cy="89" r="11"/><circle cx="136" cy="40" r="13"/><circle cx="128" cy="35" r="7"/><circle cx="143" cy="34" r="7"/><circle cx="140" cy="49" r="7"/><circle cx="129" cy="47" r="7"/></g></svg></span>erry <em>reelsmas</em></h1>
         <p class="rx-lead">10 дней и&nbsp;7 рилсов вместе со&nbsp;мной, чтобы начать вести блог, который приносит клиентов</p>
         <div class="rx-cta-row">
-          <a class="rx-btn js-checkout" href={R.checkoutEarly}>хочу с&nbsp;вами</a>
+          <a class="rx-btn" href="#price">хочу с&nbsp;вами</a>
           <span class="rx-price-mini js-price-mini">{R.priceEarly} <s>{R.priceRegular}</s></span>
         </div>
         <div class="rx-timer js-timer">
@@ -54,6 +54,10 @@ const R = {
         <div class="rx-row" style="--i:0"><p class="rx-msg rx-msg--first">когда меня читали <b>300 человек</b>, мне казалось, что мой блог никому не&nbsp;интересен. с&nbsp;одного рилс приходило 3–5 человек, и&nbsp;я&nbsp;радовалась каждому. я&nbsp;просто продолжала выкладывать</p></div>
         <div class="rx-row" style="--i:1"><p class="rx-msg">сейчас меня читают <b>почти 25 тысяч</b>, а&nbsp;клиенты и&nbsp;бренды приходят из&nbsp;блога. и&nbsp;я&nbsp;точно знаю: от&nbsp;страха не&nbsp;избавиться никак, кроме действия</p></div>
         <div class="rx-row" style="--i:2"><p class="rx-msg rx-msg--last">поэтому предлагаю не&nbsp;ждать идеального момента и&nbsp;начать вести блог <b>ещё до&nbsp;нового года</b> 🎄</p></div>
+        <div class="rx-req">
+          <p class="rx-req__t"><b>sasha.burtasova</b> хочет отправить тебе приглашение на&nbsp;Merry Reelsmas</p>
+          <div class="rx-req__b"><a href="#price" class="rx-req__ok">принять</a></div>
+        </div>
       </div>
     </section>
 
@@ -141,7 +145,7 @@ const R = {
         <p class="rx-price__dates">{R.dates} · онлайн</p>
         <p class="rx-price__now js-price-now">{R.priceEarly}</p>
         <p class="rx-price__old js-price-old"><s>{R.priceRegular}</s> после 11 декабря</p>
-        <a class="rx-btn rx-btn--big js-checkout" href={R.checkoutEarly}>хочу с&nbsp;вами</a>
+        <a class="rx-btn rx-btn--big js-checkout" href={R.checkoutEarly}>я&nbsp;в&nbsp;деле</a>
         <div class="rx-timer rx-timer--center js-timer">
           <p class="rx-timer__label">ранняя цена ещё</p>
           <div class="rx-timer__row">
@@ -331,6 +335,15 @@ const R = {
   .rx-dmchat.is-in .rx-row { opacity: 1; transform: none; }
   @media (prefers-reduced-motion: reduce) { .rx-row { opacity: 1; transform: none; transition: none; } }
   @media (max-width: 760px) { .rx-msg { font-size: 15.5px; } .rx-row { padding-left: 0; } }
+
+  :global(html) { scroll-behavior: smooth; }
+  .rx-req { margin: 22px 0 0 50px; max-width: 470px; border-top: 1px solid #e3e0d8; padding-top: 16px; text-align: center; }
+  .rx-req__t { font-size: 14px; color: #6b6b6b; margin: 0 0 12px; line-height: 1.4; }
+  .rx-req__t b { color: #2A2A2A; font-weight: 600; }
+  .rx-req__b { display: flex; justify-content: center; }
+  .rx-req__ok { display: block; width: 100%; padding: 12px 0; border-radius: 12px; background: #0095f6; color: #fff; text-decoration: none; font-weight: 600; font-size: 16px; }
+  .rx-req__ok:hover { background: #1877f2; }
+  @media (max-width: 760px) { .rx-req { margin-left: 0; } }
 </style>
 
 <script>
