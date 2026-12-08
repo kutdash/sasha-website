@@ -49,13 +49,11 @@ const R = {
 
     <!-- ВСТУПЛЕНИЕ -->
     <section class="rx-sec rx-dmchat">
-      <div class="rx-dmchat__head"><img src="/images/reelsmas/sasha-bw.jpg" alt="" /><div><b>sasha.burtasova</b><span>сейчас</span></div></div>
-      <div class="rx-dmchat__body">
-        <p class="rx-msg" style="--i:0">когда меня читали <b>300 человек</b>, мне казалось, что мой блог никому не&nbsp;интересен. с&nbsp;одного рилс приходило 3–5 человек, и&nbsp;я&nbsp;радовалась каждому</p>
-        <p class="rx-msg" style="--i:1">я&nbsp;просто продолжала выкладывать. раз, второй, десятый</p>
-        <p class="rx-msg" style="--i:2">сейчас меня читают <b>почти 25 тысяч</b>, а&nbsp;клиенты и&nbsp;бренды приходят из&nbsp;блога</p>
-        <p class="rx-msg" style="--i:3">если тебе страшно начать, скажу то, что поняла за&nbsp;это время: от&nbsp;страха не&nbsp;избавиться никак, кроме действия</p>
-        <p class="rx-msg" style="--i:4">поэтому предлагаю не&nbsp;ждать идеального момента и&nbsp;начать вести блог <b>ещё до&nbsp;нового года</b> 🎄</p>
+      <div class="rx-dmcard">
+        <div class="rx-dmchat__head"><img src="/images/reelsmas/sasha-bw.jpg" alt="" /><div><b>sasha.burtasova</b><span>в сети</span></div></div>
+        <div class="rx-row" style="--i:0"><span class="rx-ava-s rx-ava-s--empty"></span><p class="rx-msg rx-msg--first">когда меня читали <b>300 человек</b>, мне казалось, что мой блог никому не&nbsp;интересен. с&nbsp;одного рилс приходило 3–5 человек, и&nbsp;я&nbsp;радовалась каждому. я&nbsp;просто продолжала выкладывать</p></div>
+        <div class="rx-row" style="--i:1"><span class="rx-ava-s rx-ava-s--empty"></span><p class="rx-msg">сейчас меня читают <b>почти 25 тысяч</b>, а&nbsp;клиенты и&nbsp;бренды приходят из&nbsp;блога. и&nbsp;я&nbsp;точно знаю: от&nbsp;страха не&nbsp;избавиться никак, кроме действия</p></div>
+        <div class="rx-row" style="--i:2"><img class="rx-ava-s" src="/images/reelsmas/sasha-bw.jpg" alt="" /><p class="rx-msg rx-msg--last">поэтому предлагаю не&nbsp;ждать идеального момента и&nbsp;начать вести блог <b>ещё до&nbsp;нового года</b> 🎄</p></div>
       </div>
     </section>
 
@@ -318,16 +316,21 @@ const R = {
   @media (max-width: 760px) { .rx-ba { grid-template-columns: 1fr; } }
 
   .rx-dmchat { max-width: 640px; }
-  .rx-dmchat__head { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
-  .rx-dmchat__head img { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; object-position: 55% 30%; }
-  .rx-dmchat__head b { display: block; font-weight: 600; font-size: 16px; }
-  .rx-dmchat__head span { font-size: 13px; color: var(--soft); }
-  .rx-dmchat__body { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding-left: 60px; }
-  .rx-msg { margin: 0; background: #fff; border-radius: 22px 22px 22px 6px; padding: 13px 18px; font-size: 18px; line-height: 1.45; max-width: 520px; opacity: 0; transform: translateY(10px); transition: opacity .5s ease, transform .5s ease; transition-delay: calc(var(--i) * .45s); }
+  .rx-dmcard { background: #fff; border-radius: 28px; padding: 18px 20px 24px; }
+  .rx-dmchat__head { display: flex; align-items: center; gap: 10px; padding-bottom: 14px; margin-bottom: 18px; border-bottom: 1px solid #efefef; }
+  .rx-dmchat__head img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; object-position: 55% 30%; }
+  .rx-dmchat__head b { display: block; font-weight: 600; font-size: 15px; }
+  .rx-dmchat__head span { font-size: 12px; color: #8e8e8e; }
+  .rx-row { display: flex; align-items: flex-end; gap: 8px; margin-top: 2px; opacity: 0; transform: translateY(8px); transition: opacity .45s ease, transform .45s ease; transition-delay: calc(var(--i) * .6s); }
+  .rx-ava-s { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; object-position: 55% 30%; flex: none; }
+  .rx-ava-s--empty { display: inline-block; }
+  .rx-msg { margin: 0; background: #efeff0; color: #000; border-radius: 6px 22px 22px 6px; padding: 10px 15px; font-size: 17px; line-height: 1.4; max-width: 470px; }
+  .rx-msg--first { border-top-left-radius: 22px; }
+  .rx-msg--last { border-bottom-left-radius: 22px; }
   .rx-msg b { font-weight: 600; }
-  .rx-dmchat.is-in .rx-msg { opacity: 1; transform: none; }
-  @media (prefers-reduced-motion: reduce) { .rx-msg { opacity: 1; transform: none; transition: none; } }
-  @media (max-width: 760px) { .rx-dmchat__body { padding-left: 0; } .rx-msg { font-size: 16px; } }
+  .rx-dmchat.is-in .rx-row { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .rx-row { opacity: 1; transform: none; transition: none; } }
+  @media (max-width: 760px) { .rx-msg { font-size: 15.5px; } .rx-dmcard { padding: 14px 12px 18px; } }
 </style>
 
 <script>
