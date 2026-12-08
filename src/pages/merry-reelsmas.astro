@@ -316,21 +316,21 @@ const R = {
   @media (max-width: 760px) { .rx-ba { grid-template-columns: 1fr; } }
 
   .rx-dmchat { max-width: 640px; }
-  .rx-dmcard { background: #fff; border-radius: 28px; padding: 18px 20px 24px; }
-  .rx-dmchat__head { display: flex; align-items: center; gap: 10px; padding-bottom: 14px; margin-bottom: 18px; border-bottom: 1px solid #efefef; }
+  .rx-dmcard { background: none; padding: 0; }
+  .rx-dmchat__head { display: flex; align-items: center; gap: 10px; padding-bottom: 0; margin-bottom: 16px; }
   .rx-dmchat__head img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; object-position: 55% 30%; }
   .rx-dmchat__head b { display: block; font-weight: 600; font-size: 15px; }
   .rx-dmchat__head span { font-size: 12px; color: #8e8e8e; }
   .rx-row { display: flex; align-items: flex-end; gap: 8px; margin-top: 2px; opacity: 0; transform: translateY(8px); transition: opacity .45s ease, transform .45s ease; transition-delay: calc(var(--i) * .6s); }
   .rx-ava-s { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; object-position: 55% 30%; flex: none; }
   .rx-ava-s--empty { display: inline-block; }
-  .rx-msg { margin: 0; background: #efeff0; color: #000; border-radius: 6px 22px 22px 6px; padding: 10px 15px; font-size: 17px; line-height: 1.4; max-width: 470px; }
+  .rx-msg { margin: 0; background: #e7e5df; color: #000; border-radius: 6px 22px 22px 6px; padding: 10px 15px; font-size: 17px; line-height: 1.4; max-width: 470px; }
   .rx-msg--first { border-top-left-radius: 22px; }
   .rx-msg--last { border-bottom-left-radius: 22px; }
   .rx-msg b { font-weight: 600; }
   .rx-dmchat.is-in .rx-row { opacity: 1; transform: none; }
   @media (prefers-reduced-motion: reduce) { .rx-row { opacity: 1; transform: none; transition: none; } }
-  @media (max-width: 760px) { .rx-msg { font-size: 15.5px; } .rx-dmcard { padding: 14px 12px 18px; } }
+  @media (max-width: 760px) { .rx-msg { font-size: 15.5px; } }
 </style>
 
 <script>
