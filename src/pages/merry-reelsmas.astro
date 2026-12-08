@@ -48,6 +48,14 @@ const R = {
       </div>
     </section>
 
+    <!-- ВСТУПЛЕНИЕ -->
+    <section class="rx-sec rx-intro">
+      <p class="rx-intro__q">когда меня читали 300 человек, мне казалось, что&nbsp;мой блог никому не&nbsp;интересен. с&nbsp;одного рилс приходило 3–5 человек, и&nbsp;я радовалась каждому</p>
+      <p class="rx-intro__q">а&nbsp;потом поняла: от&nbsp;страха не&nbsp;избавиться никак, кроме действия. выложила раз, второй, пятый, и&nbsp;становится легче</p>
+      <p class="rx-intro__q rx-intro__q--last">поэтому в&nbsp;декабре мы не&nbsp;будем ждать вдохновения. 10 дней, 7 рилсов, и&nbsp;мы снимаем вместе</p>
+      <p class="rx-intro__sign">саша</p>
+    </section>
+
     <!-- УЗНАЁШЬ СЕБЯ -->
     <section class="rx-sec">
       <h2 class="rx-h2">проверь себя <em>по 3 признакам</em></h2>
@@ -58,6 +66,15 @@ const R = {
       </ol>
       <p class="rx-note">если узнала себя хотя бы в&nbsp;одном пункте, этот интенсив для&nbsp;тебя</p>
     </section>
+    <!-- БЫЛО СТАНЕТ -->
+    <section class="rx-sec">
+      <h2 class="rx-h2">было → <em>станет</em></h2>
+      <div class="rx-ba">
+        <div class="rx-ba__col"><p class="rx-ba__h">сейчас</p><ul><li>работы лежат в&nbsp;галерее</li><li>страшно, что&nbsp;подумают знакомые</li><li>блог раз в&nbsp;месяц, когда есть настроение</li><li>клиенты только по&nbsp;сарафану</li></ul></div>
+        <div class="rx-ba__col rx-ba__col--after"><p class="rx-ba__h">24 декабря</p><ul><li>7 рилсов в&nbsp;профиле</li><li>ты снимаешь и&nbsp;выкладываешь без&nbsp;паники</li><li>понятно, что&nbsp;снимать дальше</li><li>блог начинает работать на&nbsp;тебя</li></ul></div>
+      </div>
+    </section>
+
     <!-- ЧТО БУДЕТ -->
     <section class="rx-sec rx-sec--soft">
       <h2 class="rx-h2">10 дней, <em>которые запустят блог</em></h2>
@@ -68,6 +85,15 @@ const R = {
         <div class="rx-day rx-day--accent"><span>18–24.12</span><b>челлендж «7 дней, 7 рилсов»</b><p>каждый день снимаем и&nbsp;выкладываем, а&nbsp;вечером разбор в&nbsp;чате</p></div>
         <div class="rx-day"><span>{R.callDate}</span><b>финальный созвон</b><p>разбираем результаты и&nbsp;что делать дальше</p></div>
       </div>
+    </section>
+
+    <!-- ПРЕДСТАВЬ -->
+    <section class="rx-sec rx-imagine">
+      <h2 class="rx-h2">представь <em>24 декабря</em></h2>
+      <p class="rx-p">ты листаешь свой профиль, а&nbsp;там 7 новых рилс. семь. хотя ещё 10 дней назад работы лежали в&nbsp;галерее, и&nbsp;было страшно нажать «опубликовать»</p>
+      <p class="rx-p">под одним из&nbsp;них комментарий от&nbsp;человека, которого ты не&nbsp;знаешь</p>
+      <p class="rx-p">ты больше не&nbsp;ждёшь идеального момента. ты знаешь, что&nbsp;снимать, как&nbsp;монтировать и&nbsp;что выкладывать завтра</p>
+      <p class="rx-p rx-imagine__last">и&nbsp;встречаешь новый год не&nbsp;с мыслью «в&nbsp;январе точно начну», а&nbsp;с блогом, который уже работает</p>
     </section>
 
     <!-- ЧТО ВНУТРИ -->
@@ -106,6 +132,10 @@ const R = {
     <!-- ЦЕНА -->
     <section class="rx-sec rx-price" id="price">
       <h2 class="rx-h2">подарок <em>себе</em> на&nbsp;новый год</h2>
+      <div class="rx-why">
+        <p class="rx-why__h">почему сейчас, а&nbsp;не «с&nbsp;понедельника в&nbsp;январе»</p>
+        <p>первые дни января все сидят в&nbsp;телефонах. это&nbsp;самая жирная неделя для&nbsp;блога. можно начать тогда с&nbsp;нуля и&nbsp;неделю разбираться, что&nbsp;снимать. а&nbsp;можно войти в&nbsp;январь, когда привычка уже есть, 7 рилсов уже в&nbsp;профиле, и&nbsp;ты точно знаешь, что&nbsp;делать</p>
+      </div>
       <div class="rx-price__box"><span class="rx-rib-v" aria-hidden="true"></span><span class="rx-rib-h" aria-hidden="true"></span><svg class="rx-bow" viewBox="0 0 120 60" aria-hidden="true"><path d="M60 34C40 4 8 4 10 24c2 14 30 14 50 10zm0 0C80 4 112 4 110 24c-2 14-30 14-50 10z" fill="#f8c6d2" stroke="#e9a0b4" stroke-width="2"/><path d="M56 34l-14 24M64 34l14 24" stroke="#f8c6d2" stroke-width="9" stroke-linecap="round"/><circle cx="60" cy="33" r="8" fill="#e9a0b4"/></svg><div class="rx-price__in">
         <p class="rx-price__dates">{R.dates} · онлайн</p>
         <p class="rx-price__now js-price-now">{R.priceEarly}</p>
@@ -265,6 +295,24 @@ const R = {
   .rx-sec--snow > *:not(.rx-snow) { position: relative; z-index: 1; max-width: 836px; margin-left: auto; margin-right: auto; }
   .rx-sec--snow .rx-grid { margin-left: auto; margin-right: auto; }
   .rx-sec--snow .rx-snow :global(i.dot) { background: #e3ecf1; }
+
+  .rx-intro { max-width: 760px; }
+  .rx-intro__q { font-size: clamp(20px, 2.6vw, 26px); line-height: 1.4; letter-spacing: -.01em; margin: 0 0 18px; }
+  .rx-intro__q--last { font-weight: 500; }
+  .rx-intro__sign { color: var(--soft); font-size: 15px; letter-spacing: .12em; margin-top: 22px; }
+  .rx-ba { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .rx-ba__col { background: #fff; border-radius: 20px; padding: 24px 26px; }
+  .rx-ba__col--after { background: var(--accent); color: #fff; }
+  .rx-ba__h { font-size: 13px; letter-spacing: .14em; margin: 0 0 14px; opacity: .65; }
+  .rx-ba ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; font-size: 18px; line-height: 1.35; }
+  .rx-ba__col:not(.rx-ba__col--after) li { color: var(--soft); text-decoration: line-through; text-decoration-color: rgba(0,0,0,.25); }
+  .rx-imagine { max-width: 760px; }
+  .rx-imagine .rx-p { font-size: 20px; }
+  .rx-imagine__last { font-weight: 500; }
+  .rx-why { max-width: 640px; margin: 0 auto 64px; text-align: left; }
+  .rx-why__h { font-weight: 500; font-size: 20px; margin: 0 0 10px; }
+  .rx-why p { font-size: 17px; line-height: 1.55; }
+  @media (max-width: 760px) { .rx-ba { grid-template-columns: 1fr; } }
 </style>
 
 <script>
