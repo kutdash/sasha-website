@@ -9,7 +9,7 @@ const R = {
   callDate: '26–27 декабря',
   priceEarly: '3 490 ₽',
   priceRegular: '4 990 ₽',
-  earlyDeadlineIso: '2026-12-11T23:59:59+03:00', // до этого момента ранняя цена
+  earlyDeadlineIso: '2026-12-12T23:59:59+03:00', // до этого момента ранняя цена
   salesEndIso: '2026-12-14T23:59:59+03:00',      // после этого набор закрыт
   checkoutEarly: 'https://sashaburtasova.getplatinum.ru/payment/iWVQUvT',
   checkoutRegular: 'https://sashaburtasova.getplatinum.ru/payment/iWVQUvT', // TODO: ссылка на 4 990, если будет отдельная
@@ -149,7 +149,7 @@ const R = {
       <div class="rx-price__box"><span class="rx-rib-v" aria-hidden="true"></span><span class="rx-rib-h" aria-hidden="true"></span><svg class="rx-bow" viewBox="0 0 120 60" aria-hidden="true"><path d="M60 34C40 4 8 4 10 24c2 14 30 14 50 10zm0 0C80 4 112 4 110 24c-2 14-30 14-50 10z" fill="#f8c6d2" stroke="#e9a0b4" stroke-width="2"/><path d="M56 34l-14 24M64 34l14 24" stroke="#f8c6d2" stroke-width="9" stroke-linecap="round"/><circle cx="60" cy="33" r="8" fill="#e9a0b4"/></svg><div class="rx-price__in">
         <p class="rx-price__dates">{R.dates} · онлайн</p>
         <p class="rx-price__now js-price-now">{R.priceEarly}</p>
-        <p class="rx-price__old js-price-old"><s>{R.priceRegular}</s> после 11 декабря</p>
+        <p class="rx-price__old js-price-old"><s>{R.priceRegular}</s> после 12 декабря</p>
         <a class="rx-btn rx-btn--big js-checkout" href={R.checkoutEarly}>я&nbsp;в&nbsp;деле</a>
         <div class="rx-timer rx-timer--center js-timer">
           <p class="rx-timer__label">ранняя цена ещё</p>
